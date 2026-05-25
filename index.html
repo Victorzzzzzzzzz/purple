@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>CoinW · 跟巨鲸一键赚 · 100 USDT跟单补贴</title>
+    <meta name="description" content="链上巨鲸正在扫货。仅剩322个席位。注册即送100 USDT跟单补贴。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0B0B10;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* 简洁科技背景 */
+        .bg-advanced {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(139, 92, 246, 0.08), transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(6, 182, 212, 0.05), transparent 60%),
+                        linear-gradient(135deg, #0B0B10 0%, #12121A 50%, #16162A 100%);
+            z-index: -2;
+        }
+
+        /* 极简网格线 */
+        .bg-advanced::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(139, 92, 246, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 20px 44px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头部 */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0 36px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .header-note { 
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #A855F7;
+        }
+        .language-switch { position: relative; display: flex; align-items: center; gap: 8px; }
+        .language-switch i { color: #8B5CF6; }
+        .language-switch select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 30px;
+            padding: 9px 30px 9px 14px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            appearance: none;
+        }
+        .language-switch::after {
+            content: '\f078';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #A855F7;
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 10px;
+            pointer-events: none;
+        }
+
+        /* 顶部滚动条（简化） */
+        .ticker-bar {
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.06), rgba(6, 182, 212, 0.04), transparent);
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 10px 0;
+            margin-bottom: 30px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.7);
+        }
+        .ticker-content span { margin: 0 20px; }
+        .ticker-icon { color: #22D3EE; margin-right: 6px; }
+        .ticker-highlight { color: #22D3EE; font-weight: 700; }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Hero区域 */
+        .hero-section {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) 400px;
+            align-items: start;
+            gap: 60px;
+            padding: 20px 0 60px;
+        }
+
+        .hero-text h1 {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+        .hero-gradient-purple {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-gradient-gold {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #A855F7;
+        }
+        
+        /* 单条滚动收益（无框，纯文字） */
+        .whale-scroll-container {
+            margin: 20px 0 24px;
+            height: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+        .whale-scroll-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .whale-scroll-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .whale-scroll-item.exit {
+            opacity: 0;
+            transform: translateY(-20px);
+            position: absolute;
+            width: 100%;
+            top: 0;
+        }
+        .whale-addr {
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.3px;
+        }
+        .whale-profit {
+            color: #22D3EE;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .profit-number {
+            transition: text-shadow 0.2s;
+        }
+        .glow-text {
+            text-shadow: 0 0 5px #22D3EE;
+            animation: pulseText 0.3s ease-out;
+        }
+        @keyframes pulseText {
+            0% { text-shadow: 0 0 0 #22D3EE; }
+            100% { text-shadow: 0 0 6px #22D3EE; }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin: 28px 0 32px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6, #A855F7);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(139, 92, 246, 0.5); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #C084FC;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover { background: rgba(139, 92, 246, 0.12); border-color: #A855F7; transform: translateY(-2px); }
+
+        /* 统计数据卡片 */
+        .stats-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: rgba(10, 10, 20, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 20px;
+            padding: 20px 24px;
+            flex: 1;
+            min-width: 160px;
+            transition: all 0.3s;
+        }
+        .stat-card:hover { border-color: #22D3EE; }
+        .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 8px; letter-spacing: 0.5px; }
+        .stat-number { font-size: 44px; font-weight: 900; color: #22D3EE; line-height: 1; margin-bottom: 6px; }
+        .stat-trend { font-size: 11px; color: #22D3EE; }
+
+        /* 表单卡片 */
+        .floating-reg-card {
+            background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(20, 20, 40, 0.95));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .floating-reg-card h2 { font-size: 26px; font-weight: 900; text-align: center; margin-bottom: 6px; background: linear-gradient(135deg, #8B5CF6, #A855F7); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .card-subtitle { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+        .spots-warning { color: #22D3EE; font-weight: 800; font-size: 18px; }
+        .reward-banner {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05));
+            border: 1px solid #FBBF24;
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .reward-banner i { color: #FBBF24; margin-right: 8px; font-size: 18px; }
+        .reward-banner span { font-weight: 700; color: #FBBF24; }
+        .reward-banner strong { font-size: 20px; color: #FBBF24; }
+        .input-field {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px;
+            padding: 14px 16px 14px 46px;
+            width: 100%;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 14px;
+            transition: all 0.2s;
+        }
+        .input-field:focus { outline: none; border-color: #22D3EE; background: rgba(0,0,0,0.5); }
+        .input-wrapper { position: relative; }
+        .input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8B5CF6; }
+        .terms-row { display: flex; align-items: center; gap: 10px; margin: 16px 0 20px; font-size: 12px; color: rgba(255,255,255,0.4); }
+        .reg-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8B5CF6, #A855F7);
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .reg-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4); }
+        .countdown {
+            text-align: center;
+            margin-top: 20px;
+            padding: 14px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 60px;
+            border: 1px solid rgba(139, 92, 246, 0.25);
+        }
+        .countdown-text { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px; letter-spacing: 0.5px; }
+        .countdown-timer { font-size: 24px; font-weight: 800; color: #22D3EE; letter-spacing: 2px; font-family: monospace; }
+
+        /* 策略卡片 */
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 44px; font-weight: 900; margin-bottom: 12px; background: linear-gradient(135deg, #8B5CF6, #22D3EE); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .section-title p { color: rgba(255,255,255,0.5); font-size: 16px; }
+        .trader-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+        .trader-card {
+            background: linear-gradient(135deg, rgba(10, 10, 20, 0.7), rgba(20, 20, 40, 0.85));
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .trader-card:hover { transform: translateY(-8px); border-color: #22D3EE; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .card-header { padding: 20px; border-bottom: 1px solid rgba(139, 92, 246, 0.15); }
+        .card-name { font-size: 20px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+        .card-badge { background: rgba(139, 92, 246, 0.2); padding: 4px 12px; border-radius: 20px; font-size: 11px; color: #A855F7; font-weight: 700; }
+        .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; background: rgba(0,0,0,0.25); }
+        .stat-item { text-align: center; }
+        .stat-label-sm { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 6px; font-weight: 500; }
+        .stat-value-lg { font-size: 18px; font-weight: 800; color: #22D3EE; }
+        .card-actions { display: flex; gap: 12px; padding: 16px 20px 20px; }
+        .btn-copy { flex: 1; background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.35); padding: 12px; border-radius: 40px; color: #C084FC; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .btn-copy:hover { background: rgba(34, 211, 238, 0.1); border-color: #22D3EE; color: #22D3EE; transform: translateY(-2px); }
+
+        /* 对比板块 */
+        .compare-stack { margin: 60px 0; }
+        .compare-card-row {
+            background: linear-gradient(135deg, rgba(10, 10, 20, 0.8), rgba(20, 20, 40, 0.8));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 28px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .compare-card-row:hover { border-color: #22D3EE; }
+        .compare-split { display: flex; }
+        .compare-left {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.06), transparent);
+            padding: 28px;
+            border-right: 1px solid rgba(139, 92, 246, 0.15);
+        }
+        .compare-right { flex: 1; padding: 28px; }
+        .compare-badge { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 16px; }
+        .badge-win { background: rgba(139, 92, 246, 0.2); color: #A855F7; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .badge-lose { background: rgba(248, 113, 113, 0.08); color: #F87171; border: 1px solid rgba(248, 113, 113, 0.25); }
+        .compare-left h3 { font-size: 22px; margin-bottom: 12px; color: #C084FC; font-weight: 800; }
+        .compare-right h3 { font-size: 20px; margin-bottom: 12px; color: rgba(255,255,255,0.6); font-weight: 700; }
+        .compare-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+        /* 底部CTA */
+        .bottom-cta {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(20, 20, 40, 0.95));
+            border-radius: 48px;
+            border: 2px solid #8B5CF6;
+            margin: 48px 0 32px;
+            position: relative;
+        }
+        .bottom-title { font-size: 52px; font-weight: 900; margin-bottom: 16px; }
+        .bottom-title span { background: linear-gradient(135deg, #22D3EE, #8B5CF6); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .bottom-subtext { font-size: 18px; color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+        .bonus-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05));
+            border: 2px solid #FBBF24;
+            border-radius: 80px;
+            padding: 16px 32px;
+            margin-bottom: 32px;
+        }
+        .bonus-text { font-size: 24px; font-weight: 800; color: #FBBF24; }
+        .bonus-text strong { font-size: 32px; }
+
+        .footer-simple { text-align: center; padding: 24px 0; color: rgba(255,255,255,0.3); font-size: 12px; border-top: 1px solid rgba(139, 92, 246, 0.15); }
+        .footer-simple a { color: rgba(139, 92, 246, 0.6); text-decoration: none; margin: 0 8px; }
+        .footer-simple a:hover { color: #A855F7; }
+
+        @media (max-width: 980px) {
+            .hero-section { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 52px; }
+            .section-title h2 { font-size: 32px; }
+            .trader-cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .compare-split { flex-direction: column; }
+            .compare-left { border-right: none; border-bottom: 1px solid rgba(139, 92, 246, 0.15); }
+            .bottom-title { font-size: 36px; }
+            .bonus-text { font-size: 18px; }
+            .bonus-text strong { font-size: 24px; }
+        }
+        @media (max-width: 720px) {
+            .hero-text h1 { font-size: 36px; }
+            .stat-number { font-size: 32px; }
+            .trader-cards-grid { grid-template-columns: 1fr; }
+            .stats-grid { flex-direction: column; }
+            .section-title h2 { font-size: 26px; }
+            .bottom-cta { padding: 40px 20px; }
+            .bottom-title { font-size: 28px; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .hero-actions { flex-direction: column; }
+            .bonus-badge { padding: 12px 20px; }
+            .bonus-text { font-size: 14px; }
+            .bonus-text strong { font-size: 20px; }
+            .floating-reg-card h2 { font-size: 20px; }
+            .countdown-timer { font-size: 20px; }
+            .whale-scroll-item { font-size: 12px; padding: 6px 0; }
+            .whale-scroll-container { height: 36px; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-advanced"></div>
+
+<div class="main-wrapper">
+    <header class="site-header">
+        <div class="logo"><img src="https://cdn.yumltd.com/static/_home/_nuxt/cw-logo-light.BGAdSA2R.svg" alt="CoinW"></div>
+        <div class="header-actions">
+            <div class="header-note">仅剩 <span id="header-spots">322</span> 个名额</div>
+            <label class="language-switch">
+                <i class="fas fa-globe"></i>
+                <select id="language-select">
+                    <option value="zh-CN">简中</option>
+                    <option value="en">English</option>
+                    <option value="zh-TW">繁中</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <!-- 顶部滚动通知 -->
+    <div class="ticker-bar">
+        <div class="ticker-content">
+            <span><span class="ticker-icon">↑</span> <span class="ticker-highlight">eth_whale_01</span> 跟单获利 <span class="ticker-highlight">+$23,847</span> — 5秒前</span>
+            <span><span class="ticker-icon">+</span> <span class="ticker-highlight">1,284人</span> 刚刚注册 — 12秒前</span>
+            <span><span class="ticker-icon">→</span> 名额 <span class="ticker-highlight">急速减少</span> — 18秒前</span>
+            <span><span class="ticker-icon">↑</span> <span class="ticker-highlight">BTC巨鲸</span> 加仓 <span class="ticker-highlight">$5.2M</span> — 23秒前</span>
+            <span><span class="ticker-icon">🎁</span> <span class="ticker-highlight">100 USDT</span> 补贴被领取 — 31秒前</span>
+        </div>
+        <div class="ticker-content">
+            <span><span class="ticker-icon">↑</span> <span class="ticker-highlight">eth_whale_01</span> 跟单获利 <span class="ticker-highlight">+$23,847</span> — 5秒前</span>
+            <span><span class="ticker-icon">+</span> <span class="ticker-highlight">1,284人</span> 刚刚注册 — 12秒前</span>
+            <span><span class="ticker-icon">→</span> 名额 <span class="ticker-highlight">急速减少</span> — 18秒前</span>
+            <span><span class="ticker-icon">↑</span> <span class="ticker-highlight">BTC巨鲸</span> 加仓 <span class="ticker-highlight">$5.2M</span> — 23秒前</span>
+            <span><span class="ticker-icon">🎁</span> <span class="ticker-highlight">100 USDT</span> 补贴被领取 — 31秒前</span>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="hero-text">
+            <div class="hero-badge">下一波浪潮即将到来</div>
+            <h1>
+                别错过下一波，<br>
+                <span class="hero-gradient-purple">跟巨鲸</span> <span class="hero-gradient-gold">一键赚</span>
+            </h1>
+
+            <!-- 单条滚动收益（无框，纯文字） -->
+            <div class="whale-scroll-container" id="whaleScrollContainer">
+                <div class="whale-scroll-item" id="activeWhaleItem">
+                    <span class="whale-addr">0xa5B0...D41</span>
+                    <span class="whale-profit">
+                        <i class="fas fa-arrow-up"></i>
+                        <span class="profit-number">$35.4M</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#register" class="btn-primary">一键开始跟单 →</a>
+                <a href="#strategies" class="btn-secondary">查看巨鲸持仓 →</a>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">实时跟单人数</div>
+                    <div class="stat-number" id="live-people">128,539</div>
+                    <div class="stat-trend">↑ +2,847 今日新增</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">累计跟单收益</div>
+                    <div class="stat-number" id="live-profit">$89.2M</div>
+                    <div class="stat-trend">↑ +$4.2M 过去24小时</div>
+                </div>
+            </div>
+        </div>
+
+        <form class="floating-reg-card" id="register">
+            <h2>仅剩 <span id="form-spots" class="spots-warning">322</span> 个名额</h2>
+            <div class="card-subtitle">你的竞争对手正在注册</div>
+            <div class="reward-banner">
+                <i class="fas fa-gift"></i> <span>限时福利</span><br>
+                <strong>100 USDT</strong> 跟单补贴
+            </div>
+            <div class="input-wrapper">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="input-field" id="email" placeholder="邮箱地址" required>
+            </div>
+            <div class="input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="input-field" id="password" placeholder="设置密码 (至少8位)" minlength="8" required>
+            </div>
+            <label class="terms-row">
+                <input type="checkbox" id="terms" required> <span>我同意<a href="#" style="color:#A855F7;">服务协议</a>与<a href="#" style="color:#A855F7;">隐私政策</a></span>
+            </label>
+            <button class="reg-btn" type="submit">立即跟随巨鲸 →</button>
+            <div class="countdown">
+                <div class="countdown-text">下一波浪潮倒计时</div>
+                <div class="countdown-timer" id="countdown">23:59:59</div>
+            </div>
+            <div class="form-message" id="form-message" style="text-align:center; margin-top:12px; font-size:12px;"></div>
+        </form>
+    </section>
+
+    <section id="strategies">
+        <div class="section-title">
+            <h2>聪明钱正在布局这些币</h2>
+            <p>实时追踪链上巨鲸 · 高胜率策略曝光</p>
+        </div>
+        <div class="trader-cards-grid" id="trader-cards-container"></div>
+    </section>
+
+    <!-- 对比板块 -->
+    <div class="compare-stack">
+        <div class="section-title">
+            <h2>别等亏完才换平台</h2>
+            <p>CoinW vs 其他交易所 · 高下立判</p>
+        </div>
+        <div class="compare-card-row">
+            <div class="compare-split">
+                <div class="compare-left">
+                    <div class="compare-badge badge-win">✓ CoinW 聪明钱</div>
+                    <h3>链上巨鲸实时追踪</h3>
+                    <div class="compare-desc">覆盖链上真实巨鲸、机构钱包和高胜率地址，数据源更广 · 更透明 · 实时同步</div>
+                </div>
+                <div class="compare-right">
+                    <div class="compare-badge badge-lose">✗ 其他交易所</div>
+                    <h3>数据范围有限</h3>
+                    <div class="compare-desc">多限于平台内注册交易员，缺少链上真实数据，信息不对称严重</div>
+                </div>
+            </div>
+        </div>
+        <div class="compare-card-row">
+            <div class="compare-split">
+                <div class="compare-left">
+                    <div class="compare-badge badge-win">✓ CoinW 聪明钱</div>
+                    <h3>多维度策略筛选</h3>
+                    <div class="compare-desc">收益、胜率、回撤、活跃度、盈亏比等多维指标，精准识别优质策略</div>
+                </div>
+                <div class="compare-right">
+                    <div class="compare-badge badge-lose">✗ 其他交易所</div>
+                    <h3>筛选依据单一</h3>
+                    <div class="compare-desc">通常只看收益率和胜率，容易忽略回撤风险、仓位波动和稳定性</div>
+                </div>
+            </div>
+        </div>
+        <div class="compare-card-row">
+            <div class="compare-split">
+                <div class="compare-left">
+                    <div class="compare-badge badge-win">✓ CoinW 聪明钱</div>
+                    <h3>0分润 · 透明跟单</h3>
+                    <div class="compare-desc">不抽取任何盈利分成，自主设置跟单参数，100%准备金保障</div>
+                </div>
+                <div class="compare-right">
+                    <div class="compare-badge badge-lose">✗ 其他交易所</div>
+                    <h3>存在分润成本</h3>
+                    <div class="compare-desc">大部分策略需要分润（10%-30%），长期跟单成本更高，侵蚀收益</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部重磅CTA -->
+    <div class="bottom-cta">
+        <div class="bonus-badge">
+            <i class="fas fa-gift"></i>
+            <div class="bonus-text"><strong>100 USDT</strong> 跟单补贴</div>
+        </div>
+        <div class="bottom-title">
+            <span>仅剩 <span id="bottom-spots">322</span> 个席位</span>
+        </div>
+        <div class="bottom-subtext">
+            注册即送 100 USDT 跟单补贴 · 跟单0分润
+        </div>
+        <a href="#register" class="btn-primary" style="font-size: 22px; padding: 18px 48px;">立即跟随巨鲸 →</a>
+    </div>
+
+    <div class="footer-simple">
+        <span>© 2025 CoinW · 聪明钱跟单</span>
+        <span> | </span>
+        <a href="#">服务协议</a>
+        <a href="#">隐私政策</a>
+        <a href="#">风险告知书</a>
+    </div>
+</div>
+
+<script>
+    let pNum = 128539;
+    let pProfit = 89.2;
+    let remainingSpots = 322;
+    let todayAdd = 2847;
+
+    // 单条滚动数据池
+    const whaleData = [
+        { addr: "0xa5B0...D41", pnl: 35.4 },
+        { addr: "0xa312...d1e", pnl: 5.0 },
+        { addr: "0x45d2...029", pnl: 8.35 },
+        { addr: "0x7a3e...91f", pnl: 23.4 },
+        { addr: "0x91bc...2da", pnl: 12.7 }
+    ];
+    let currentIndex = 0;
+    let isAnimating = false;
+    const scrollContainer = document.getElementById('whaleScrollContainer');
+    let activeItem = document.getElementById('activeWhaleItem');
+
+    function rotateWhale() {
+        if (isAnimating) return;
+        isAnimating = true;
+        
+        const nextIndex = (currentIndex + 1) % whaleData.length;
+        const nextData = whaleData[nextIndex];
+        
+        // 创建新元素
+        const newItem = document.createElement('div');
+        newItem.className = 'whale-scroll-item';
+        newItem.innerHTML = `
+            <span class="whale-addr">${nextData.addr}</span>
+            <span class="whale-profit">
+                <i class="fas fa-arrow-up"></i>
+                <span class="profit-number">$${nextData.pnl.toFixed(1)}M</span>
+            </span>
+        `;
+        
+        // 当前元素添加退出动画
+        activeItem.classList.add('exit');
+        
+        setTimeout(() => {
+            if (scrollContainer && activeItem.parentNode) {
+                scrollContainer.removeChild(activeItem);
+                scrollContainer.appendChild(newItem);
+                newItem.classList.add('visible');
+                activeItem = newItem;
+                // 给收益数字添加高亮闪烁
+                const profitSpan = activeItem.querySelector('.profit-number');
+                if (profitSpan) {
+                    profitSpan.classList.add('glow-text');
+                    setTimeout(() => profitSpan.classList.remove('glow-text'), 400);
+                }
+                currentIndex = nextIndex;
+                isAnimating = false;
+            }
+        }, 400);
+    }
+
+    // 每2.8秒切换一次
+    setInterval(rotateWhale, 2800);
+
+    // 随机微调当前显示的收益数字（增加科技感）
+    function randomizeCurrentPnl() {
+        if (!activeItem) return;
+        const pnlSpan = activeItem.querySelector('.profit-number');
+        if (!pnlSpan) return;
+        const original = whaleData[currentIndex].pnl;
+        let variation = (Math.random() * 0.6) - 0.2;
+        let newVal = original + variation;
+        if (newVal < 0.1) newVal = 0.1;
+        const newText = `$${newVal.toFixed(1)}M`;
+        if (pnlSpan.innerText !== newText) {
+            pnlSpan.innerText = newText;
+            pnlSpan.classList.add('glow-text');
+            setTimeout(() => pnlSpan.classList.remove('glow-text'), 200);
+        }
+    }
+    setInterval(randomizeCurrentPnl, 3000);
+
+    function updateStats() {
+        pNum += Math.floor(Math.random() * 5) + 3;
+        pProfit += (Math.random() * 0.5 + 0.2);
+        remainingSpots -= Math.floor(Math.random() * 3) + 1;
+        todayAdd += Math.floor(Math.random() * 8) + 2;
+        if (remainingSpots < 0) remainingSpots = 0;
+        
+        document.getElementById('live-people').innerHTML = pNum.toLocaleString();
+        document.getElementById('live-profit').innerHTML = '$' + pProfit.toFixed(1) + 'M';
+        document.getElementById('today-add').innerHTML = '+' + todayAdd.toLocaleString();
+        document.getElementById('form-spots').innerHTML = remainingSpots;
+        document.getElementById('bottom-spots').innerHTML = remainingSpots;
+        document.getElementById('header-spots').innerHTML = remainingSpots;
+    }
+
+    function updateCountdown() {
+        const now = new Date();
+        const endOfDay = new Date(now);
+        endOfDay.setHours(23, 59, 59, 999);
+        const diff = endOfDay - now;
+        const hours = Math.floor(diff / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        document.getElementById('countdown').innerHTML = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function renderCards() {
+        const container = document.getElementById('trader-cards-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const traderCards = [
+            { name: 'MatrixPort 巨鲸', badge: '百战百胜', watchers: 1939, position: '做多', profitRatio: '376,588:1', profitAmount: '+$35.39M', winRate: '100%' },
+            { name: '做空山寨哥', badge: '封神', watchers: 357, position: '做空', profitRatio: '1.77:1', profitAmount: '+$5.77M', winRate: '61%' },
+            { name: '千万盈利巨鲸', badge: '巨鲸', watchers: 261, position: '做空', profitRatio: '9.26:1', profitAmount: '+$8.34M', winRate: '33%' }
+        ];
+        traderCards.forEach(card => {
+            container.innerHTML += `
+                <div class="trader-card">
+                    <div class="card-header">
+                        <div class="card-name"><span>${card.name}</span><span class="card-badge">${card.badge}</span></div>
+                        <div style="display:flex; gap:16px; margin-top:12px; font-size:12px; color:rgba(255,255,255,0.5);">
+                            <span><i class="fas fa-eye"></i> ${card.watchers} 人围观</span>
+                            <span><i class="fas fa-arrow-${card.position === '做多' ? 'up' : 'down'}" style="color:${card.position === '做多' ? '#22D3EE' : '#F87171'}"></i> ${card.position}</span>
+                        </div>
+                    </div>
+                    <div class="card-stats">
+                        <div class="stat-item"><div class="stat-label-sm">盈亏比</div><div class="stat-value-lg">${card.profitRatio}</div></div>
+                        <div class="stat-item"><div class="stat-label-sm">收益额</div><div class="stat-value-lg">${card.profitAmount}</div></div>
+                        <div class="stat-item"><div class="stat-label-sm">胜率</div><div class="stat-value-lg">${card.winRate}</div></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-copy" onclick="showModal('${card.name}')">立即跟单 →</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function showModal(traderName) {
+        alert(`${traderName} 近30日收益可观\n\n仅剩 ${remainingSpots} 个跟单席位\n注册即送 100 USDT 跟单补贴\n跟单0分润\n\n点击确定立即注册`);
+        document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('language-select').addEventListener('change', (e) => {
+        localStorage.setItem('coinw-lp-lang', e.target.value);
+    });
+
+    document.getElementById('register').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const terms = document.getElementById('terms').checked;
+        const msg = document.getElementById('form-message');
+        
+        if (!email || !password || !terms) {
+            msg.style.color = '#F87171';
+            msg.innerHTML = '请填写完整信息并同意协议。还剩 ' + remainingSpots + ' 个名额。';
+            return;
+        }
+        if (password.length < 8) {
+            msg.style.color = '#F87171';
+            msg.innerHTML = '密码至少需要8位字符。';
+            return;
+        }
+        msg.style.color = '#22D3EE';
+        msg.innerHTML = '✓ 信息已确认，正在跳转...';
+        setTimeout(() => {
+            window.location.href = 'https://www.coinw.com/register';
+        }, 1500);
+    });
+
+    // 初始显示第一条
+    setTimeout(() => {
+        if (activeItem) activeItem.classList.add('visible');
+    }, 100);
+    
+    renderCards();
+    setInterval(updateStats, 3200);
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+</body>
+</html>
